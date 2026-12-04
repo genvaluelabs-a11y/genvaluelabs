@@ -629,20 +629,12 @@ export const recordAdminLogout = async (req, res) => {
   }
 };
 
-const PRODUCTION_FRONTEND_URL = "https://genvalue-ten.vercel.app";
 const ADMIN_PORTAL_LOGIN_PATH = "/admin/auth/login";
 
-/**
- * Welcome emails should deep-link to the live Admin login page.
- * Prefer FRONTEND_URL when it's a public https origin; otherwise use production.
- */
+/** Admin welcome emails deep-link to FRONTEND_URL (set to your Vercel https URL on Render). */
 function getAdminPortalLoginUrl() {
   const configured = process.env.FRONTEND_URL?.trim().replace(/\/+$/, "") || "";
-  const isLocal =
-    !configured ||
-    /localhost|127\.0\.0\.1/i.test(configured) ||
-    configured.startsWith("http://");
-  const base = isLocal ? PRODUCTION_FRONTEND_URL : configured;
+  const base = configured || "http://localhost:3000";
   return `${base}${ADMIN_PORTAL_LOGIN_PATH}`;
 }
 

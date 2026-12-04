@@ -74,7 +74,7 @@ app.use(bodyParser.urlencoded({ extended: true, limit: "10mb" }));
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "GenValue Academy Backend API is running",
+    message: "GenValue Labs API is running",
     version: "1.0.0",
     environment: process.env.NODE_ENV || "development",
   });

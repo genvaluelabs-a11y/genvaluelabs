@@ -88,6 +88,13 @@ bun run start
 bun run lint
 ```
 
+### Production (Vercel + Render)
+
+Full checklist: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**
+
+- **Vercel** — root Next.js app; set Brevo env vars for `/contact` and Labs inquiry API.
+- **Render** — `backend/` via `render.yaml`; set `FRONTEND_URL`, `DATABASE_URL`, Firebase, Brevo, Cloudinary.
+
 ---
 
 ## Project layout (Labs-focused)

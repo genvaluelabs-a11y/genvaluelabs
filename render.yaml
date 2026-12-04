@@ -1,13 +1,13 @@
-# Render Blueprint — GenValue Academy API
-# Dashboard: New → Blueprint → connect github.com/PuttaSathvik16/Genvalue
+# Render Blueprint — GenValue Labs API
+# Dashboard: New → Blueprint → https://github.com/genvaluelabs-a11y/genvaluelabs
 # Docs: https://render.com/docs/blueprint-spec
 
 services:
   - type: web
-    name: genvalue-academy-api
+    name: genvaluelabs-api
     runtime: docker
     plan: free
-    region: oregon
+    region: singapore
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerContext: .
@@ -18,8 +18,17 @@ services:
         value: production
       - key: PORT
         value: "10000"
-      # Set these in the Render dashboard (sync: false keeps secrets out of git)
+      - key: BREVO_SENDER_NAME
+        value: GenValue Labs
+      - key: BREVO_SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: BREVO_SMTP_PORT
+        value: "587"
+      - key: BREVO_EMAIL_MODE
+        value: smtp-only
       - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_CA_CERT
         sync: false
       - key: FRONTEND_URL
         sync: false
@@ -35,22 +44,14 @@ services:
         sync: false
       - key: BREVO_SENDER_EMAIL
         sync: false
-      - key: BREVO_SENDER_NAME
-        value: GenValue Academy
       - key: BREVO_TEAM_EMAIL
         sync: false
-      - key: BREVO_SMTP_HOST
-        value: smtp-relay.brevo.com
-      - key: BREVO_SMTP_PORT
-        value: "587"
       - key: BREVO_SMTP_USER
         sync: false
       - key: BREVO_SMTP_KEY
         sync: false
       - key: BREVO_API_KEY
         sync: false
-      - key: BREVO_EMAIL_MODE
-        value: smtp-only
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY

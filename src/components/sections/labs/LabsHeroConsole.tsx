@@ -310,13 +310,13 @@ export function LabsHeroConsole() {
                       ))}
                     </ul>
                   )}
-                </div>
+                  </div>
               );
             })}
           </div>
 
           <div
-            className={cn(
+                    className={cn(
               "flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 font-mono text-xs transition-all duration-500",
               step >= STEPS - 1
                 ? "border-[#10B981]/40 bg-[#10B981]/10 text-[#FFF5EB]"
@@ -331,8 +331,8 @@ export function LabsHeroConsole() {
               {step >= STEPS - 1 ? scenario.result : "Agents working…"}
             </span>
             {step >= STEPS - 1 && <span className="text-[#10B981]">done in {scenario.latency}</span>}
-          </div>
-        </div>
+                </div>
+              </div>
 
         {positions && (
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
