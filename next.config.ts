@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: appDir,
   },
-  images: {
+    images: {
     remotePatterns: [
       {
         protocol: "https",
@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
       },
     ],
   },

@@ -6,6 +6,9 @@ import "./globals.css";
 import { BrandPreloader } from "@/components/ui/BrandPreloader";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { Footer } from "@/components/layout/Footer";
+import { LabsFooter } from "@/components/layout/LabsFooter";
+import { LabsNavbar } from "@/components/layout/LabsNavbar";
+import { LabsFloatingCompanion } from "@/components/sections/labs/LabsFloatingCompanion";
 import { Navbar } from "@/components/layout/Navbar";
 import { LiquidGlassFilter } from "@/components/ui/LiquidGlassFilter";
 import { MotionPreferences } from "@/components/providers/MotionPreferences";
@@ -51,15 +54,24 @@ export default function RootLayout({
     isInstructorPortal ||
     pathname?.startsWith("/admin");
 
+  const isLabsRoute =
+    pathname === "/" ||
+    pathname === "/mascots" ||
+    pathname === "/contact" ||
+    pathname?.startsWith("/contact/");
+
   const hideCoords =
+    isLabsRoute ||
     pathname?.startsWith("/dashboard") ||
     pathname?.startsWith("/portal") ||
     pathname?.startsWith("/admin-portal") ||
     isInstructorPortal ||
     pathname?.startsWith("/admin");
 
+  const useLabsChrome = isLabsRoute && !hideNavbarFooter;
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" style={{ position: "relative" }} suppressHydrationWarning>
       <head>
         {/*
           Chrome/OS theme favicons via prefers-color-scheme.
@@ -96,11 +108,14 @@ export default function RootLayout({
                 Skip to main content
               </a>
             )}
-            {!hideNavbarFooter && <Navbar />}
+            {useLabsChrome && <LabsNavbar />}
+            {!hideNavbarFooter && !useLabsChrome && <Navbar />}
             <main id="main-content" tabIndex={-1}>
               {children}
             </main>
-            {!hideNavbarFooter && <Footer />}
+            {useLabsChrome && <LabsFooter />}
+            {useLabsChrome && <LabsFloatingCompanion />}
+            {!hideNavbarFooter && !useLabsChrome && <Footer />}
           </MotionPreferences>
           <CookieConsent />
         </ThemeProvider>

@@ -60,7 +60,7 @@ export const course = {
   price: "Contact for Pricing",
   instructor: {
     name: "Sathvik Putta",
-    email: "genvalue.academy@gmail.com",
+    email: "genvaluelabs@gmail.com",
     academy: "GenValue",
   },
   stats: [

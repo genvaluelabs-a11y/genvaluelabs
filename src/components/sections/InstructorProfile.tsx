@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useCallback, useId, useState } from "react";
 import { FaCircleCheck, FaGithub, FaLinkedin } from "react-icons/fa6";
 
-const CONTACT_EMAIL = "genvalue.academy@gmail.com" as const;
+const CONTACT_EMAIL = "genvaluelabs@gmail.com" as const;
 
 /** Instructors shown on /instructors — lead first, then CPOs below. */
 const INSTRUCTOR_IDS = ["sathvik-putta", "srilakshmi-k", "sandhya-l"] as const;

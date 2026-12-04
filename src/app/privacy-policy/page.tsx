@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
       </p>
       <p>
         For questions or requests regarding your data, contact us at{" "}
-        <LegalMailLink href="mailto:genvalue.academy@gmail.com">genvalue.academy@gmail.com</LegalMailLink>.
+        <LegalMailLink href="mailto:genvaluelabs@gmail.com">genvaluelabs@gmail.com</LegalMailLink>.
       </p>
     </LegalPageShell>
   );

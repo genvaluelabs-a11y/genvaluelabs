@@ -1,0 +1,7 @@
+name: genvalue-mascots
+main: Dino_Nova
+output:
+  dir: ../../../public/animations
+logs:
+  file: build/rive.log
+  problems: build/problems.log

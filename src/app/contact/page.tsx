@@ -1,192 +1,254 @@
 "use client";
 
+import Link from "next/link";
+import { Manrope } from "next/font/google";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { FaGithub, FaLinkedin, FaLocationDot, FaXTwitter } from "react-icons/fa6";
-import { ContactForm } from "@/components/contact/ContactForm";
-import { DownloadButton } from "@/components/ui/DownloadButton";
+import { LabsLeadForm } from "@/components/sections/labs/LabsLeadForm";
 import { LiquidGlassContainer } from "@/components/ui/LiquidGlassContainer";
-import { SITE } from "@/lib/constants";
+import { WavesShaderBackground } from "@/components/ui/waves-shader-background";
+import { LABS, SITE } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
-const EMAIL = "genvalue.academy@gmail.com" as const;
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-labs",
+  display: "swap",
+});
+
+type FormAnchorId = "demo-form" | "bootcamp-form";
+
+const formAnchor =
+  "scroll-mt-32 rounded-3xl transition-shadow duration-500 data-[active=true]:shadow-[0_0_0_2px_#F29A6B,0_0_60px_rgba(242,154,107,0.35)]";
 
 export default function ContactPage() {
+  const [activeForm, setActiveForm] = useState<FormAnchorId | null>(null);
+
+  useEffect(() => {
+    let timer = 0;
+    const focusFromHash = () => {
+      const id = window.location.hash.slice(1);
+      if (id !== "demo-form" && id !== "bootcamp-form") return;
+      setActiveForm(id);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const el = document.getElementById(id);
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+        el?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+      }, 120);
+    };
+    focusFromHash();
+    window.addEventListener("hashchange", focusFromHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", focusFromHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    const prevColor = document.body.style.backgroundColor;
+    const prevImage = document.body.style.backgroundImage;
+    document.body.style.backgroundColor = "transparent";
+    document.body.style.backgroundImage = "none";
+    document.documentElement.style.backgroundColor = "#0a0810";
+    return () => {
+      document.body.style.backgroundColor = prevColor;
+      document.body.style.backgroundImage = prevImage;
+      document.documentElement.style.backgroundColor = "";
+    };
+  }, []);
+
   return (
-    <div className="relative bg-[#EDE6D3] pb-24 text-[#2A2A28] dark:bg-[#070B19] dark:text-slate-200">
-      {/* Blueprint Grid Overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:linear-gradient(#000_1px,transparent_1px),linear-gradient(90deg,#000_1px,transparent_1px)] [background-size:24px_24px] dark:opacity-[0.07] dark:[background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)]"
-        aria-hidden="true"
-      />
+    <div
+      className={cn(
+        manrope.variable,
+        "relative min-h-dvh overflow-x-hidden pb-24 font-[family-name:var(--font-labs)] text-[#FFF5EB]",
+      )}
+    >
+      <WavesShaderBackground className="fixed inset-0 z-0" />
 
-      {/* Hero Section */}
-      <section className="relative mx-auto max-w-[1200px] px-4 pt-16 pb-12 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <span className="font-annotation inline-block -rotate-2 text-xs font-bold uppercase tracking-widest text-[#E8622E]">
-            ★ ADMISSIONS & ENQUIRIES
-          </span>
-          <h1 className="font-display-custom mt-2 text-balance text-3xl font-extrabold tracking-tight text-[#2A2A28] dark:text-white sm:text-5xl md:text-6xl">
-            Get in Touch
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-pretty text-sm font-medium leading-relaxed text-[#6B6558] sm:text-base md:text-lg dark:text-slate-300">
-            Questions about the 12-week program, cohorts, or corporate team training - send a note and we&apos;ll reply within 24 hours.
-          </p>
-        </motion.div>
-      </section>
+      <div className="relative z-10">
+        {/* Hero */}
+        <section className="mx-auto max-w-6xl px-6 pb-12 pt-14 sm:pt-20">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl"
+          >
+            <p className="font-mono text-xs font-semibold tracking-[0.2em] text-[#F29A6B] uppercase">
+              GenValue Labs · Studio Desk
+            </p>
+            <h1 className="mt-3 text-balance text-4xl font-semibold leading-[1.06] text-[#FFF5EB] sm:text-6xl">
+              Scope a workflow, demo, or team bootcamp
+            </h1>
+            <p className="mt-5 text-pretty text-lg font-medium text-[#F3E6DE]">
+              Tell us what your operators run every week. Our engineering leads respond within one
+              business day with a clear technical plan.
+            </p>
+          </motion.div>
+        </section>
 
-      {/* Main Grid: Info + Form */}
-      <main className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Left Column - Contact Cards & Map (5 cols) */}
-          <aside className="flex flex-col gap-8 lg:col-span-5">
-            {/* Contact Details Card */}
-            <div className="rounded-3xl border border-black/10 bg-[#F6F1E4] p-5 shadow-xl dark:border-white/10 dark:bg-[#0D1B2A] sm:p-6">
-              <span className="font-annotation text-xs font-bold uppercase tracking-widest text-[#E8622E]">
-                ★ ADMISSIONS & ENQUIRIES
-              </span>
-              <h2 className="font-display-custom mt-1 text-2xl font-extrabold text-[#2A2A28] dark:text-white">
-                Contact Information
-              </h2>
+        {/* Main Grid */}
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+            {/* Left Info Rail */}
+            <aside className="flex flex-col gap-6 lg:col-span-4">
+              <LiquidGlassContainer
+                className="labs-liquid-glass rounded-3xl p-6 sm:p-8"
+                options={{
+                  scale: -128,
+                  chroma: 8,
+                  border: 0.08,
+                  mapBlur: 14,
+                  blur: 5,
+                  saturate: 1.35,
+                  fallbackBlur: 20,
+                }}
+              >
+                <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#F29A6B] uppercase">
+                  Direct Channels
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold text-[#FFF5EB]">Studio Information</h2>
 
-              <dl className="mt-6 space-y-5 text-sm font-medium">
-                <div>
-                  <dt className="font-annotation text-xs font-bold uppercase tracking-wider text-[#6B6558] dark:text-slate-400">
-                    EMAIL ADMISSIONS
-                  </dt>
-                  <dd className="mt-1">
+                <dl className="mt-6 space-y-5 text-sm">
+                  <div>
+                    <dt className="font-mono text-xs tracking-[0.14em] text-[#EACDC2]/70 uppercase">
+                      Email Partnerships
+                    </dt>
+                    <dd className="mt-1">
+                      <a
+                        href={`mailto:${LABS.email}`}
+                        className="font-semibold text-[#FFF5EB] underline decoration-[#FFF5EB]/40 underline-offset-4 hover:decoration-[#FFF5EB]"
+                      >
+                        {LABS.email}
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt className="font-mono text-xs tracking-[0.14em] text-[#EACDC2]/70 uppercase">
+                      Lead Architect
+                    </dt>
+                    <dd className="mt-1 font-semibold text-[#FFF5EB]">Sathvik Putta</dd>
+                  </div>
+
+                  <div>
+                    <dt className="font-mono text-xs tracking-[0.14em] text-[#EACDC2]/70 uppercase">
+                      Response SLA
+                    </dt>
+                    <dd className="mt-1 font-semibold text-[#10B981]">
+                      Replied within 24 hours
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="mt-8 border-t border-[#FFF5EB]/15 pt-6">
+                  <p className="font-mono text-xs tracking-[0.14em] text-[#EACDC2]/70 uppercase">
+                    Connect
+                  </p>
+                  <div className="mt-3 flex gap-3">
                     <a
-                      href={`mailto:${EMAIL}`}
-                      className="font-bold text-[#1E3FE0] underline underline-offset-4 hover:text-[#12266E] dark:text-[#60A5FA]"
+                      href={SITE.socials.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GenValue Labs on LinkedIn"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFF5EB]/20 bg-[#181818] text-[#FFF5EB] transition-transform duration-300 hover:scale-105"
                     >
-                      {EMAIL}
+                      <FaLinkedin className="h-4 w-4" />
                     </a>
-                  </dd>
+                    <a
+                      href="https://github.com/PuttaSathvik16"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFF5EB]/20 bg-[#181818] text-[#FFF5EB] transition-transform duration-300 hover:scale-105"
+                    >
+                      <FaGithub className="h-4 w-4" />
+                    </a>
+                    <a
+                      href="https://x.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="X"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFF5EB]/20 bg-[#181818] text-[#FFF5EB] transition-transform duration-300 hover:scale-105"
+                    >
+                      <FaXTwitter className="h-4 w-4" />
+                    </a>
+                  </div>
                 </div>
+              </LiquidGlassContainer>
 
-                <div>
-                  <dt className="font-annotation text-xs font-bold uppercase tracking-wider text-[#6B6558] dark:text-slate-400">
-                    CO-FOUNDER & INSTRUCTOR
-                  </dt>
-                  <dd className="mt-1 font-bold text-[#2A2A28] dark:text-white">
-                    Sathvik Putta
-                  </dd>
+              <LiquidGlassContainer
+                className="labs-liquid-glass overflow-hidden rounded-3xl p-6"
+                options={{
+                  scale: -120,
+                  chroma: 6,
+                  border: 0.08,
+                  mapBlur: 12,
+                  blur: 4,
+                  saturate: 1.3,
+                  fallbackBlur: 18,
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF5EB] text-[#1A1423]">
+                    <FaLocationDot className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-base font-semibold text-[#FFF5EB]">Headquarters</p>
+                    <p className="text-xs font-medium text-[#EACDC2]">
+                      New Haven, Connecticut · Remote Worldwide
+                    </p>
+                  </div>
                 </div>
+                <div className="mt-4 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#FFF5EB]/15">
+                  <iframe
+                    title="Map showing New Haven, Connecticut, USA"
+                    className="h-full min-h-[200px] w-full border-0 grayscale contrast-125 invert-[0.9]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                    src="https://www.google.com/maps?q=New+Haven%2C+Connecticut%2C+USA&hl=en&z=13&output=embed"
+                  />
+                </div>
+              </LiquidGlassContainer>
+            </aside>
 
-                <div>
-                  <dt className="font-annotation text-xs font-bold uppercase tracking-wider text-[#6B6558] dark:text-slate-400">
-                    RESPONSE GUARANTEE
-                  </dt>
-                  <dd className="mt-1 text-xs font-bold text-[#10B981]">
-                    ✓ Replied within 24 hours
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-8 border-t border-black/10 pt-6 dark:border-white/10">
-                <span className="font-annotation text-xs font-bold uppercase tracking-wider text-[#6B6558] dark:text-slate-400">
-                  CONNECT ON SOCIAL
-                </span>
-                <div className="mt-3 flex gap-3">
-                  <a
-                    href={SITE.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1E3FE0] text-white transition hover:bg-[#12266E]"
-                  >
-                    <FaLinkedin className="h-5 w-5" />
-                  </a>
-                  <a
-                    href="https://github.com/PuttaSathvik16"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2A2A28] text-white transition hover:bg-black"
-                  >
-                    <FaGithub className="h-5 w-5" />
-                  </a>
-                  <a
-                    href="https://x.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="X Twitter"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8622E] text-white transition hover:bg-[#d55321]"
-                  >
-                    <FaXTwitter className="h-5 w-5" />
-                  </a>
-                </div>
+            {/* Right Forms: Demo + Bootcamp */}
+            <div className="grid gap-6 lg:col-span-8 md:grid-cols-2">
+              <div id="demo-form" data-active={activeForm === "demo-form"} className={formAnchor}>
+                <LabsLeadForm
+                  inquiryType="demo"
+                  title="Book a product demo"
+                  description="Walk through live workflow agents, evaluation harnesses, and deployment architecture."
+                />
               </div>
-            </div>
-
-            {/* Interactive Location Map */}
-            <div className="overflow-hidden rounded-3xl border border-black/10 bg-[#F6F1E4] p-6 shadow-xl dark:border-white/10 dark:bg-[#0D1B2A]">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3FE0] text-white shadow-md">
-                  <FaLocationDot className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="font-display-custom text-base font-bold text-[#2A2A28] dark:text-white">
-                    Headquarters
-                  </p>
-                  <p className="text-xs font-semibold text-[#6B6558] dark:text-slate-300">
-                    New Haven, Connecticut, USA
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-black/10 shadow-inner dark:border-white/10">
-                <iframe
-                  title="Map showing New Haven, Connecticut, USA"
-                  className="h-full min-h-[220px] w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                  src="https://www.google.com/maps?q=New+Haven%2C+Connecticut%2C+USA&hl=en&z=13&output=embed"
+              <div
+                id="bootcamp-form"
+                data-active={activeForm === "bootcamp-form"}
+                className={formAnchor}
+              >
+                <LabsLeadForm
+                  inquiryType="bootcamp"
+                  title="Request a team bootcamp"
+                  description="Hands on enablement for operators and engineers tailored to your internal stack."
                 />
               </div>
             </div>
-          </aside>
-
-          {/* Right Column - Contact Form (7 cols) */}
-          <section className="lg:col-span-7">
-            <ContactForm />
-          </section>
-        </div>
-
-        {/* Syllabus Download Callout Box */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-12 rounded-3xl border border-black/10 bg-[#12266E] p-5 text-center text-white shadow-2xl sm:mt-16 sm:p-8 lg:p-12"
-        >
-          <span className="font-annotation inline-block -rotate-2 text-xs font-bold uppercase tracking-widest text-[#E8622E]">
-            ★ EXPLORE THE CURRICULUM FIRST
-          </span>
-          <h2 className="font-display-custom mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-            Not Ready to Enroll Yet?
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-xs font-medium text-[#DFE3F7] sm:text-sm">
-            Download our free 9-page curriculum guide breakdown before making your decision.
-          </p>
-          <div className="mt-6 flex justify-center">
-            <DownloadButton
-              href={SITE.syllabusPdfUrl}
-              filename={SITE.syllabusDownloadFilename}
-              label="Download Syllabus PDF"
-              variant="gold"
-              size="md"
-              fullWidth
-              trackingLabel="Download GenValue syllabus PDF from contact page"
-            />
           </div>
-        </motion.div>
-      </main>
+
+          <div className="mt-12 flex justify-center">
+            <Link
+              href="/"
+              className="rounded-xl border border-[#FFF5EB]/25 bg-[#181818]/70 px-4 py-2 text-sm font-semibold text-[#FFF5EB] transition-colors duration-300 hover:border-[#FFF5EB]/50"
+            >
+              ← Back to GenValue Labs
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

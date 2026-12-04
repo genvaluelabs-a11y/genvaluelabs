@@ -61,7 +61,7 @@ const SOCIAL_LINKS: ReadonlyArray<{
   },
 ] as const;
 
-const CONTACT_EMAIL = "genvalue.academy@gmail.com" as const;
+const CONTACT_EMAIL = "genvaluelabs@gmail.com" as const;
 
 export function Footer() {
   const [email, setEmail] = useState("");

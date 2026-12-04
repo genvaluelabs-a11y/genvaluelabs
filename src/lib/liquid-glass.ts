@@ -38,10 +38,17 @@ function isSupported(): boolean {
   const isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
   const isFirefox = /Firefox/.test(ua);
   if (isSafari || isFirefox) return false;
-  return (
-    CSS.supports("backdrop-filter", "blur(1px)") ||
-    CSS.supports("-webkit-backdrop-filter", "blur(1px)")
-  );
+  // If the browser does not support SVG filters inside backdrop-filter, return false so fallback blur runs cleanly
+  try {
+    return (
+      (CSS.supports("backdrop-filter", "url(#test)") ||
+        CSS.supports("-webkit-backdrop-filter", "url(#test)")) &&
+      (CSS.supports("backdrop-filter", "blur(1px)") ||
+        CSS.supports("-webkit-backdrop-filter", "blur(1px)"))
+    );
+  } catch {
+    return false;
+  }
 }
 
 function ensureDefs(): SVGDefsElement {
@@ -206,9 +213,20 @@ export function applyLiquidGlass(el: HTMLElement, opts?: LiquidGlassOptions): Li
   }
 
   refresh();
-  const backdrop = `url(#${id}) blur(${o.blur}px) saturate(${o.saturate})`;
-  el.style.backdropFilter = backdrop;
-  (el.style as unknown as { webkitBackdropFilter: string }).webkitBackdropFilter = backdrop;
+  try {
+    const backdrop = `url(#${id}) blur(${o.blur}px) saturate(${o.saturate})`;
+    el.style.backdropFilter = backdrop;
+    (el.style as unknown as { webkitBackdropFilter: string }).webkitBackdropFilter = backdrop;
+    if (!el.style.backdropFilter) {
+      const fallback = `blur(${o.fallbackBlur}px) saturate(${o.saturate})`;
+      el.style.backdropFilter = fallback;
+      (el.style as unknown as { webkitBackdropFilter: string }).webkitBackdropFilter = fallback;
+    }
+  } catch {
+    const fallback = `blur(${o.fallbackBlur}px) saturate(${o.saturate})`;
+    el.style.backdropFilter = fallback;
+    (el.style as unknown as { webkitBackdropFilter: string }).webkitBackdropFilter = fallback;
+  }
 
   let timer: ReturnType<typeof setTimeout> | null = null;
   const ro = new ResizeObserver(() => {

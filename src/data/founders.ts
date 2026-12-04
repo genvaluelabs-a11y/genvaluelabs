@@ -57,7 +57,7 @@ export const founders: Founder[] = [
       "AI Governance",
       "Large Language Models (LLMs)",
     ],
-    email: "genvalue.academy@gmail.com",
+    email: "genvaluelabs@gmail.com",
     linkedin: "https://www.linkedin.com/in/onarjae-bonhometre-03304022a/",
   },
   {
@@ -94,7 +94,7 @@ export const founders: Founder[] = [
     ],
     linkedin: "https://www.linkedin.com/in/sathvik-putta-7612611a4/",
     github: "https://github.com/PuttaSathvik16",
-    email: "genvalue.academy@gmail.com",
+    email: "genvaluelabs@gmail.com",
   },
   {
     id: "srilakshmi-k",
@@ -130,7 +130,7 @@ export const founders: Founder[] = [
     ],
     linkedin: "https://www.linkedin.com/in/kokantisrilakshmi/",
     github: "https://github.com/srilakshmi-k25",
-    email: "genvalue.academy@gmail.com",
+    email: "genvaluelabs@gmail.com",
   },
   {
     id: "sandhya-l",
@@ -167,7 +167,7 @@ export const founders: Founder[] = [
       "Project Management",
     ],
     linkedin: "https://www.linkedin.com/in/sandhyal1/",
-    email: "genvalue.academy@gmail.com",
+    email: "genvaluelabs@gmail.com",
   },
   {
     id: "sujith-putta",
@@ -199,7 +199,7 @@ export const founders: Founder[] = [
     ],
     linkedin: "https://www.linkedin.com/in/sujith-putta-13257a322/",
     github: "https://github.com/sujithputta02",
-    email: "genvalue.academy@gmail.com",
+    email: "genvaluelabs@gmail.com",
   },
   {
     id: "vishnu-swarup-pujari",
@@ -229,7 +229,7 @@ export const founders: Founder[] = [
     ],
     linkedin: "https://www.linkedin.com/in/vishnu-swarup-pujari-ab76661b9/",
     github: "https://github.com/vishnu322010326030",
-    email: "genvalue.academy@gmail.com",
+    email: "genvaluelabs@gmail.com",
   },
   {
     id: "tejaswini-varampati",
@@ -265,6 +265,6 @@ export const founders: Founder[] = [
     ],
     linkedin: "https://www.linkedin.com/in/tejaswini-varampati-6517a51b8/",
     github: "https://github.com/vtejaswin1",
-    email: "genvalue.academy@gmail.com",
+    email: "genvaluelabs@gmail.com",
   },
 ];

@@ -3,7 +3,11 @@
  * Intentionally separate from admin/OTP/backend mail so those paths stay untouched.
  */
 import nodemailer from "nodemailer";
-import type { BrevoSendResult, SendBrevoEmailParams } from "@/lib/brevo";
+import {
+  sendBrevoTransactionalEmail,
+  type BrevoSendResult,
+  type SendBrevoEmailParams,
+} from "@/lib/brevo";
 
 function smtpConfig() {
   return {
@@ -12,7 +16,7 @@ function smtpConfig() {
     user: process.env.BREVO_SMTP_USER?.trim(),
     pass: process.env.BREVO_SMTP_KEY?.trim(),
     senderEmail: process.env.BREVO_SENDER_EMAIL?.trim(),
-    senderName: process.env.BREVO_SENDER_NAME?.trim() || "GenValue Academy",
+    senderName: process.env.BREVO_SENDER_NAME?.trim() || "GenValue Labs",
   };
 }
 
@@ -22,6 +26,15 @@ function smtpConfig() {
 export async function sendContactFormEmail(
   params: SendBrevoEmailParams,
 ): Promise<BrevoSendResult> {
+  // Prefer Brevo REST API when BREVO_API_KEY is configured
+  if (process.env.BREVO_API_KEY?.trim()) {
+    const apiResult = await sendBrevoTransactionalEmail(params);
+    if (apiResult.ok) {
+      return apiResult;
+    }
+    console.warn("[contact-email] Brevo API failed, falling back to SMTP:", apiResult.message);
+  }
+
   const config = smtpConfig();
 
   if (!config.senderEmail) {
@@ -50,6 +63,13 @@ export async function sendContactFormEmail(
     await transporter.sendMail({
       from: `"${config.senderName}" <${config.senderEmail}>`,
       to: params.to.map((r) => (r.name ? `"${r.name}" <${r.email.trim()}>` : r.email.trim())).join(", "),
+      ...(params.replyTo
+        ? {
+            replyTo: params.replyTo.name
+              ? `"${params.replyTo.name}" <${params.replyTo.email.trim()}>`
+              : params.replyTo.email.trim(),
+          }
+        : {}),
       subject: params.subject,
       html: params.htmlContent,
       text: params.textContent,

@@ -28,7 +28,7 @@ export default function TermsOfServicePage() {
       </p>
       <p>
         For questions about these terms, email{" "}
-        <LegalMailLink href="mailto:genvalue.academy@gmail.com">genvalue.academy@gmail.com</LegalMailLink>.
+        <LegalMailLink href="mailto:genvaluelabs@gmail.com">genvaluelabs@gmail.com</LegalMailLink>.
       </p>
     </LegalPageShell>
   );

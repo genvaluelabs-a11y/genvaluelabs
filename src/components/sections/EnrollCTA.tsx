@@ -31,7 +31,7 @@ const PARTICLES: readonly ParticleConfig[] = [
   { leftPct: 78, topPct: 12, txPx: 16, tyPx: -18, delaySec: 2.8, durationSec: 10, sizeClass: "h-1 w-1" },
 ];
 
-const CONTACT_EMAIL = "genvalue.academy@gmail.com" as const;
+const CONTACT_EMAIL = "genvaluelabs@gmail.com" as const;
 
 export function EnrollCTA() {
   const ctaRef = useRef<HTMLElement>(null);

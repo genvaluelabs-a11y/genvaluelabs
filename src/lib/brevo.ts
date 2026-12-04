@@ -7,6 +7,7 @@ export type BrevoRecipient = {
 
 export type SendBrevoEmailParams = {
   readonly to: readonly BrevoRecipient[];
+  readonly replyTo?: BrevoRecipient;
   readonly subject: string;
   readonly htmlContent: string;
   readonly textContent?: string;
@@ -43,6 +44,14 @@ export async function sendBrevoTransactionalEmail(params: SendBrevoEmailParams):
       body: JSON.stringify({
         sender: { name: senderName, email: senderEmail.trim() },
         to: params.to.map((r) => ({ email: r.email.trim(), ...(r.name ? { name: r.name } : {}) })),
+        ...(params.replyTo
+          ? {
+              replyTo: {
+                email: params.replyTo.email.trim(),
+                ...(params.replyTo.name ? { name: params.replyTo.name } : {}),
+              },
+            }
+          : {}),
         subject: params.subject,
         htmlContent: params.htmlContent,
         ...(params.textContent ? { textContent: params.textContent } : {}),
