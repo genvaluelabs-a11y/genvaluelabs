@@ -12,6 +12,12 @@ export function getAllowedCorsOrigins() {
   return [...new Set(list)];
 }
 
+/** When true, skip Prisma migrate and DB bootstrap (API up for health checks only). */
+export function isDatabaseBootstrapSkipped() {
+  const v = process.env.SKIP_DATABASE_BOOTSTRAP?.trim().toLowerCase();
+  return v === "true" || v === "1" || v === "yes";
+}
+
 /**
  * Fail fast in production when critical env is missing.
  * Returns { ok: true } or { ok: false, missing: string[] }.
@@ -22,7 +28,7 @@ export function validateProductionEnv() {
   }
 
   const required = [
-    "DATABASE_URL",
+    ...(isDatabaseBootstrapSkipped() ? [] : ["DATABASE_URL"]),
     "FRONTEND_URL",
     "ADMIN_JWT_SECRET",
     "FIREBASE_PROJECT_ID",
