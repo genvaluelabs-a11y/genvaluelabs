@@ -12,6 +12,8 @@ FROM oven/bun:1.2-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
+# Default until Cockroach is restored; override SKIP_DATABASE_BOOTSTRAP=false on Render when DB is live.
+ENV SKIP_DATABASE_BOOTSTRAP=true
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json bun.lock ./

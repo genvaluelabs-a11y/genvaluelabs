@@ -41,7 +41,7 @@ Deploy **Render first**, copy the public API URL, then configure Vercel.
 | `ADMIN_JWT_SECRET` | Long random string |
 | `SUPER_ADMIN_EMAIL` | Admin inbox |
 | `FIREBASE_PROJECT_ID` | e.g. `genvalue-fdb35` |
-| `FIREBASE_SERVICE_ACCOUNT` | Full service-account JSON **or** base64(JSON) |
+| `FIREBASE_SERVICE_ACCOUNT` | Full service-account JSON **or** base64(JSON). **Do not** set `GOOGLE_APPLICATION_CREDENTIALS` to a local file path on Render. |
 | `BREVO_SENDER_EMAIL` | `genvaluelabs@gmail.com` (verified in Brevo; default in `render.yaml`) |
 | `BREVO_TEAM_EMAIL` | `genvaluelabs@gmail.com` (admin alerts + leads for backend mail) |
 | `BREVO_SMTP_USER` / `BREVO_SMTP_KEY` | Secrets — set in dashboard; `BREVO_EMAIL_MODE=auto` in blueprint |
