@@ -1,0 +1,204 @@
+/*
+ * From Uiverse.io by FColombati - https://uiverse.io/FColombati/spotty-snake-82
+ * MIT License, Copyright (c) FColombati (Francesco Colombati)
+ */
+
+.btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  position: relative;
+  border-radius: 100em;
+  background-color: rgba(0, 0, 0, 0.75);
+  box-shadow:
+    -0.15em -0.15em 0.15em -0.075em rgba(5, 5, 5, 0.25),
+    0.0375em 0.0375em 0.0675em 0 rgba(5, 5, 5, 0.1);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #f29a6b;
+  outline-offset: 4px;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: calc(100% + 0.3em);
+  height: calc(100% + 0.3em);
+  top: -0.15em;
+  left: -0.15em;
+  border-radius: inherit;
+  background: linear-gradient(
+    -135deg,
+    rgba(5, 5, 5, 0.5),
+    transparent 20%,
+    transparent 100%
+  );
+  filter: blur(0.0125em);
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.outer {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  transition: box-shadow 300ms ease;
+  will-change: box-shadow;
+  box-shadow:
+    0 0.05em 0.05em -0.01em rgba(5, 5, 5, 1),
+    0 0.01em 0.01em -0.01em rgba(5, 5, 5, 0.5),
+    0.15em 0.3em 0.1em -0.01em rgba(5, 5, 5, 0.25);
+}
+
+.btn:hover .outer {
+  box-shadow:
+    0 0 0 0 rgba(5, 5, 5, 1),
+    0 0 0 0 rgba(5, 5, 5, 0.5),
+    0 0 0 0 rgba(5, 5, 5, 0.25);
+}
+
+.inner {
+  --inset: 0.035em;
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 0.85em 1.5em;
+  background-image: linear-gradient(
+    135deg,
+    rgba(245, 240, 232, 1),
+    rgba(198, 190, 182, 1)
+  );
+  transition:
+    box-shadow 300ms ease,
+    clip-path 250ms ease,
+    background-image 250ms ease,
+    transform 250ms ease;
+  will-change: box-shadow, clip-path, background-image, transform;
+  overflow: clip;
+  clip-path: inset(0 0 0 0 round 100em);
+  box-shadow:
+    0 0 0 0 inset rgba(5, 5, 5, 0.1),
+    -0.05em -0.05em 0.05em 0 inset rgba(5, 5, 5, 0.25),
+    0 0 0 0 inset rgba(5, 5, 5, 0.1),
+    0 0 0.05em 0.2em inset rgba(255, 255, 255, 0.25),
+    0.025em 0.05em 0.1em 0 inset rgba(255, 255, 255, 1),
+    0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+    -0.075em -0.25em 0.25em 0.1em inset rgba(5, 5, 5, 0.25);
+}
+
+.btn:hover .inner {
+  clip-path: inset(
+    clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px)
+      clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px) round 100em
+  );
+  box-shadow:
+    0.1em 0.15em 0.05em 0 inset rgba(5, 5, 5, 0.75),
+    -0.025em -0.03em 0.05em 0.025em inset rgba(5, 5, 5, 0.5),
+    0.25em 0.25em 0.2em 0 inset rgba(5, 5, 5, 0.5),
+    0 0 0.05em 0.5em inset rgba(255, 255, 255, 0.15),
+    0 0 0 0 inset rgba(255, 255, 255, 1),
+    0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+    -0.075em -0.12em 0.2em 0.1em inset rgba(5, 5, 5, 0.25);
+}
+
+.label {
+  position: relative;
+  z-index: 4;
+  font-family: var(--font-labs), "Inter", sans-serif;
+  letter-spacing: -0.03em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0);
+  background-image: linear-gradient(
+    135deg,
+    rgba(22, 18, 28, 1),
+    rgba(65, 58, 72, 1)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: transform 250ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  will-change: transform;
+  text-shadow: rgba(0, 0, 0, 0.1) 0 0 0.1em;
+  user-select: none;
+}
+
+.btn:hover .label {
+  transform: scale(0.975);
+}
+
+.btn:active .inner {
+  transform: scale(0.975);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnSm .inner {
+  padding: 0.55em 1.15em;
+}
+
+.btnSm .label {
+  font-size: 0.875rem;
+}
+
+.btnFull {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.btnFull .label {
+  justify-content: center;
+  width: 100%;
+}
+
+/* Dark Obsidian Variant for Secondary CTAs */
+.btnDark .inner {
+  background-image: linear-gradient(
+    135deg,
+    rgba(36, 33, 46, 1),
+    rgba(16, 14, 22, 1)
+  );
+  box-shadow:
+    0 0 0 0 inset rgba(0, 0, 0, 0.4),
+    -0.05em -0.05em 0.05em 0 inset rgba(0, 0, 0, 0.6),
+    0 0 0 0 inset rgba(0, 0, 0, 0.3),
+    0 0 0.05em 0.15em inset rgba(255, 245, 235, 0.14),
+    0.025em 0.05em 0.1em 0 inset rgba(255, 245, 235, 0.28),
+    0.12em 0.12em 0.12em inset rgba(255, 245, 235, 0.08),
+    -0.075em -0.25em 0.25em 0.1em inset rgba(0, 0, 0, 0.65);
+}
+
+.btnDark:hover .inner {
+  box-shadow:
+    0.1em 0.15em 0.05em 0 inset rgba(0, 0, 0, 0.85),
+    -0.025em -0.03em 0.05em 0.025em inset rgba(0, 0, 0, 0.65),
+    0.25em 0.25em 0.2em 0 inset rgba(0, 0, 0, 0.6),
+    0 0 0.05em 0.4em inset rgba(255, 245, 235, 0.12),
+    0 0 0 0 inset rgba(255, 245, 235, 0.25),
+    0.12em 0.12em 0.12em inset rgba(255, 245, 235, 0.08),
+    -0.075em -0.12em 0.2em 0.1em inset rgba(0, 0, 0, 0.5);
+}
+
+.btnDark .label {
+  background-image: linear-gradient(
+    135deg,
+    #fff5eb,
+    #eacdc2
+  );
+}

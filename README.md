@@ -6,6 +6,16 @@ GenValue Labs designs, prototypes, and ships **custom AI workflows**, **autonomo
 
 **Contact:** [genvaluelabs@gmail.com](mailto:genvaluelabs@gmail.com) · New Haven · Remote worldwide
 
+**Repository (canonical):** [github.com/genvaluelabs-a11y/genvaluelabs](https://github.com/genvaluelabs-a11y/genvaluelabs)
+
+```bash
+git clone https://github.com/genvaluelabs-a11y/genvaluelabs.git
+cd genvaluelabs
+bun install && bun run dev
+```
+
+Contributions: fork [sujithputta02/genvaluelabs](https://github.com/sujithputta02/genvaluelabs), branch, then open a pull request into `genvaluelabs-a11y/genvaluelabs` (`main`).
+
 ---
 
 ## What this site is
@@ -108,4 +118,8 @@ design/rive/genvalue-mascots/ # RML source for mascots
 
 ---
 
+<<<<<<< HEAD
 © GenValue Labs
+=======
+© GenValue Labs
+>>>>>>> labs-upstream/main
