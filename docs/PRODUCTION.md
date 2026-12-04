@@ -1,3 +1,9 @@
+# Production deployment (legacy doc)
+
+> **Use [DEPLOYMENT.md](./DEPLOYMENT.md)** for GenValue Labs on Vercel + Render (`genvaluelabs-a11y/genvaluelabs`).
+
+---
+
 # Production deployment — Vercel (frontend) + Render (backend)
 
 This guide gets GenValue Academy live without CORS, auth, or cold-start surprises.
