@@ -30,6 +30,23 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
+/** Firebase Admin auto-reads GOOGLE_APPLICATION_CREDENTIALS even without an explicit credential. */
+function ignoreMissingGoogleApplicationCredentialsEnv() {
+  const rawPath = process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim();
+  if (!rawPath) return;
+
+  const credPath = path.isAbsolute(rawPath)
+    ? rawPath
+    : path.resolve(process.cwd(), rawPath);
+
+  if (fs.existsSync(credPath)) return;
+
+  console.warn(
+    `⚠️  Ignoring GOOGLE_APPLICATION_CREDENTIALS (file missing on this host): ${credPath}. Use FIREBASE_SERVICE_ACCOUNT on Render.`,
+  );
+  delete process.env.GOOGLE_APPLICATION_CREDENTIALS;
+}
+
 function loadServiceAccountCredentials() {
   const serviceAccountEnv =
     process.env.FIREBASE_SERVICE_ACCOUNT || process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
@@ -110,6 +127,7 @@ function loadServiceAccountCredentials() {
 }
 
 if (!admin.apps.length) {
+  ignoreMissingGoogleApplicationCredentialsEnv();
   const loaded = loadServiceAccountCredentials();
   let adminConfig;
 
