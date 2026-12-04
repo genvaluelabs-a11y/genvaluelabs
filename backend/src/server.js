@@ -25,6 +25,7 @@ import { ensureStudentPlannerSchema } from "./utils/ensureStudentPlannerSchema.j
 import { removeLegacySeedAnnouncements } from "./utils/announcementFeed.js";
 import {
   getAllowedCorsOrigins,
+  isDatabaseBootstrapSkipped,
   validateProductionEnv,
 } from "./config/production.js";
 
@@ -85,6 +86,9 @@ app.get("/health", (req, res) => {
     success: true,
     message: "Server is healthy",
     timestamp: new Date().toISOString(),
+    ...(isDatabaseBootstrapSkipped()
+      ? { database: "skipped", hint: "SKIP_DATABASE_BOOTSTRAP is enabled" }
+      : {}),
   });
 });
 
@@ -128,24 +132,20 @@ async function startServer() {
       console.log(`🌐 CORS origins: ${allowedOrigins.join(", ")}`);
     }
 
-    // Test database connection
-    await testConnection();
+    if (isDatabaseBootstrapSkipped()) {
+      console.warn(
+        "⚠️  SKIP_DATABASE_BOOTSTRAP=true — skipping DB connect, migrate hooks, and seeds. LMS/admin data routes will fail until DATABASE_URL is fixed.",
+      );
+    } else {
+      await testConnection();
 
-    // Ensure authorized_admins columns exist before Prisma queries use them
-    await ensureAuthorizedAdminSchema();
-    await seedDefaultAdminOrgRoles();
-
-    // Dedupe admin OTP rows and ensure unique email index
-    await ensureAdminOtpSchema();
-
-    // Student removal audit log table
-    await ensureUserRemovalLogSchema();
-
-    // Temporary student deactivation columns
-    await ensureUserDeactivationSchema();
-
-    // Ensure Role enum values exist in CockroachDB
-    await ensureUserRoleEnum();
+      await ensureAuthorizedAdminSchema();
+      await seedDefaultAdminOrgRoles();
+      await ensureAdminOtpSchema();
+      await ensureUserRemovalLogSchema();
+      await ensureUserDeactivationSchema();
+      await ensureUserRoleEnum();
+    }
 
     // Probe Firebase Admin Auth when service account is configured; else public key verify
     const adminReady = await ensureFirebaseAdminReady();
@@ -158,19 +158,16 @@ async function startServer() {
       }
     }
 
-    // Seed default LMS course catalog if empty
-    await ensureDefaultCourseCatalog();
-
-    await ensureModuleContentSchema();
-    await ensureAssignmentSubmissionSchema();
-    await ensurePasswordResetSchema();
-    await ensureBugReportSchema();
-    await ensureStudentPlannerSchema();
-
-    await removeLegacySeedAnnouncements();
-
-    // Ensure super admin is seeded
-    await ensureSuperAdminSeeded();
+    if (!isDatabaseBootstrapSkipped()) {
+      await ensureDefaultCourseCatalog();
+      await ensureModuleContentSchema();
+      await ensureAssignmentSubmissionSchema();
+      await ensurePasswordResetSchema();
+      await ensureBugReportSchema();
+      await ensureStudentPlannerSchema();
+      await removeLegacySeedAnnouncements();
+      await ensureSuperAdminSeeded();
+    }
 
     // Bind 0.0.0.0 so Render / Docker can route traffic
     app.listen(PORT, "0.0.0.0", () => {

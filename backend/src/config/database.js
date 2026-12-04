@@ -3,8 +3,40 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import pg from "pg";
 import dotenv from "dotenv";
 import { createPoolConfig } from "./databaseSsl.js";
+import { isDatabaseBootstrapSkipped } from "./production.js";
 
 dotenv.config();
+
+const DB_UNAVAILABLE =
+  "Database is not configured. Set DATABASE_URL on Render, or fix Cockroach, then set SKIP_DATABASE_BOOTSTRAP=false.";
+
+function createSkippedDatabaseProxy() {
+  const unavailable = () => {
+    throw new Error(DB_UNAVAILABLE);
+  };
+  const modelProxy = new Proxy(
+    {},
+    {
+      get() {
+        return unavailable;
+      },
+    },
+  );
+  return new Proxy(
+    {},
+    {
+      get(_target, prop) {
+        if (prop === "$disconnect") {
+          return async () => {};
+        }
+        if (prop === "$queryRaw" || prop === "$executeRaw") {
+          return unavailable;
+        }
+        return modelProxy;
+      },
+    },
+  );
+}
 
 const { Pool } = pg;
 
@@ -48,7 +80,10 @@ function getPrismaClient() {
   return client;
 }
 
-export const prisma = getPrismaClient();
+export const prisma =
+  isDatabaseBootstrapSkipped() && !process.env.DATABASE_URL?.trim()
+    ? createSkippedDatabaseProxy()
+    : getPrismaClient();
 
 export async function testConnection() {
   try {

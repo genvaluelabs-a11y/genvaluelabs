@@ -34,6 +34,7 @@ Deploy **Render first**, copy the public API URL, then configure Vercel.
 | `NODE_ENV` | `production` |
 | `PORT` | `10000` (set in blueprint; Render still injects `PORT`) |
 | `DATABASE_URL` | Cockroach/Postgres URL. Use `sslmode=verify-full` in prod. |
+| `SKIP_DATABASE_BOOTSTRAP` | Set `true` temporarily if the DB cluster is down — skips migrate at start; `/health` works; LMS/admin data routes fail until DB is fixed. |
 | `DATABASE_CA_CERT` | **Recommended on Render.** Paste Cockroach CA PEM (use `\n` between lines). If omitted, see `backend/src/config/databaseSsl.js`. |
 | `FRONTEND_URL` | `https://genvaluelabs.vercel.app` — **https, no trailing slash** (CORS + email links); set in `render.yaml` |
 | `CORS_ORIGINS` | Optional comma list for preview URLs, e.g. `https://genvaluelabs-git-main-org.vercel.app` |
