@@ -35,15 +35,15 @@ Deploy **Render first**, copy the public API URL, then configure Vercel.
 | `PORT` | `10000` (set in blueprint; Render still injects `PORT`) |
 | `DATABASE_URL` | Cockroach/Postgres URL. Use `sslmode=verify-full` in prod. |
 | `DATABASE_CA_CERT` | **Recommended on Render.** Paste Cockroach CA PEM (use `\n` between lines). If omitted, see `backend/src/config/databaseSsl.js`. |
-| `FRONTEND_URL` | `https://YOUR-APP.vercel.app` — **https, no trailing slash** (CORS + email links) |
+| `FRONTEND_URL` | `https://genvaluelabs.vercel.app` — **https, no trailing slash** (CORS + email links); set in `render.yaml` |
 | `CORS_ORIGINS` | Optional comma list for preview URLs, e.g. `https://genvaluelabs-git-main-org.vercel.app` |
 | `ADMIN_JWT_SECRET` | Long random string |
 | `SUPER_ADMIN_EMAIL` | Admin inbox |
 | `FIREBASE_PROJECT_ID` | e.g. `genvalue-fdb35` |
 | `FIREBASE_SERVICE_ACCOUNT` | Full service-account JSON **or** base64(JSON) |
-| `BREVO_SENDER_EMAIL` | Verified Brevo sender |
-| `BREVO_TEAM_EMAIL` | `genvaluelabs@gmail.com` (inbox for leads) |
-| `BREVO_SMTP_USER` / `BREVO_SMTP_KEY` | Prefer `BREVO_EMAIL_MODE=smtp-only` |
+| `BREVO_SENDER_EMAIL` | `genvaluelabs@gmail.com` (verified in Brevo; default in `render.yaml`) |
+| `BREVO_TEAM_EMAIL` | `genvaluelabs@gmail.com` (admin alerts + leads for backend mail) |
+| `BREVO_SMTP_USER` / `BREVO_SMTP_KEY` | Secrets — set in dashboard; `BREVO_EMAIL_MODE=auto` in blueprint |
 | `CLOUDINARY_*` | Required for uploads (profiles, blog, bug reports) |
 
 Docker startup runs `prisma migrate deploy` then starts the server.

@@ -25,12 +25,16 @@ services:
       - key: BREVO_SMTP_PORT
         value: "587"
       - key: BREVO_EMAIL_MODE
-        value: smtp-only
+        value: auto
+      - key: BREVO_SENDER_EMAIL
+        value: genvaluelabs@gmail.com
+      - key: BREVO_TEAM_EMAIL
+        value: genvaluelabs@gmail.com
+      - key: FRONTEND_URL
+        value: https://genvaluelabs.vercel.app
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_CA_CERT
-        sync: false
-      - key: FRONTEND_URL
         sync: false
       - key: CORS_ORIGINS
         sync: false
@@ -39,12 +43,8 @@ services:
       - key: SUPER_ADMIN_EMAIL
         sync: false
       - key: FIREBASE_PROJECT_ID
-        sync: false
+        value: genvalue-fdb35
       - key: FIREBASE_SERVICE_ACCOUNT
-        sync: false
-      - key: BREVO_SENDER_EMAIL
-        sync: false
-      - key: BREVO_TEAM_EMAIL
         sync: false
       - key: BREVO_SMTP_USER
         sync: false
