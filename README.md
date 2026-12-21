@@ -125,8 +125,5 @@ design/rive/genvalue-mascots/ # RML source for mascots
 
 ---
 
-<<<<<<< HEAD
 © GenValue Labs
-=======
-© GenValue Labs
->>>>>>> labs-upstream/main
+
